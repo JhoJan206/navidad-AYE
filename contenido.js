@@ -2,7 +2,7 @@
 // Ejemplo de pista: { title: 'Título de la canción', artist: 'Artista' }
 const playlist = {
   title: 'La playlist de Aye',
-  url: '',
+  url: 'https://open.spotify.com/playlist/7bGrspjGVoelYRqhL3OgSN?si=PTY8slXpQYKLyGlJmFOxXA&utm_source=copy-link&pi=t7zXYRzLTtSYr&sci=spotify%3Acard-config%3A5wL3qG7UQQrbvnnFtN55lV',
   tracks: [],
 };
 
@@ -46,12 +46,12 @@ const books = [
 ];
 
 const posters = [
-  { id: 'taylor-swift', name: 'Taylor Swift' },
-  { id: 'olivia-rodrigo', name: 'Olivia Rodrigo' },
-  { id: 'audrey-hobert', name: 'Audrey Hobert' },
-  { id: 'laufey', name: 'Laufey' },
-  { id: 'conan-gray', name: 'Conan Gray' },
-  { id: '5-seconds-of-summer', name: '5 Seconds of Summer' },
+  { id: 'taylor-swift', name: 'Taylor Swift', file: '1.png' },
+  { id: 'olivia-rodrigo', name: 'Olivia Rodrigo', file: '2.png' },
+  { id: 'audrey-hobert', name: 'Audrey Hobert', file: '3.png' },
+  { id: 'laufey', name: 'Laufey', file: '4.png' },
+  { id: 'conan-gray', name: 'Conan Gray', file: '5.png' },
+  { id: '5-seconds-of-summer', name: '5 Seconds of Summer', file: '6.png' },
 ];
 
 const watchlist = {

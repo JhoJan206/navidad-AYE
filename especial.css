@@ -32,7 +32,7 @@ body {
   transform: translateY(-50%); background: url(assets/invierno.png) 0 0 / 201% 201%;
 }
 .cinema::before, .pieces::before, .paints::before, .window::before { background-image: url(assets/taller.png); }
-.player::before, .paints::before { background-position: 100% 0; }
+.paints::before { background-position: 100% 0; }
 .reading::before, .window::before { background-position: 0 100%; }
 .clues::before, .pieces::before { background-position: 100% 100%; }
 
@@ -68,7 +68,7 @@ body {
   background-image: linear-gradient(90deg,#6f93b033 50%,transparent 50%), linear-gradient(#6f93b033 50%,transparent 50%);
   background-size: 30px 30px;
 }
-.brunch { width: 83%; aspect-ratio: 1; border: 9px solid #fffdf6; box-shadow: 1px 7px 17px #303a5247; transform: rotate(-5deg); }
+.cinnamoroll-photo { width: 83%; height: auto; border: 9px solid #fffdf6; box-shadow: 1px 7px 17px #303a5247; transform: rotate(-5deg); }
 .letter-note { align-self: end; margin: -18% 3% 0 0; background: #fff5d9; border: 0; padding: 22px 36px 21px 23px; }
 .letter-note p { font-size: 1.95rem; }
 .plans { display: grid; margin-top: 14px; gap: 6px; }
@@ -76,9 +76,11 @@ body {
 .plans a:hover { color: #9a2953; }
 
 /* Música */
-.playlist .playlist-panel { background: #232446; color: #fff2eb; }
-.player { aspect-ratio: 1; transform: rotate(-3deg); box-shadow: 6px 12px 32px #0d0d26; }
-.playlist .playlist-panel .record-caption { margin-top: 30px; font: 600 1.5rem var(--display); color: #f7d9e9; }
+.playlist .playlist-panel { background: #261834; }
+.playlist-artwork {
+  display: block; width: min(100%, 350px); height: auto;
+  border: 1px solid #754e7e; border-radius: 8px; box-shadow: 6px 12px 30px #100b23a6;
+}
 .playlist .playlist-content { background: #e5dff9; }
 .liner { margin-top: 30px; border-top: 2px solid #302953; padding-top: 12px; }
 .liner h3 { font: 700 1.2rem var(--display); }
@@ -87,6 +89,18 @@ body {
 .artist::after { content: '↗'; color: #8c315a; }
 .artist:hover { color: #992459; }
 .playlist-pending { border-radius: 0; background: #fff4dc; border-color: #bd9571; }
+.spotify-card {
+  display: flex; align-items: center; gap: 13px; padding: 13px 15px;
+  width: min(100%, 330px); border: 1px solid #685079; border-radius: 10px;
+  color: #fff4fa; background: linear-gradient(125deg, #39264d, #25213c);
+  box-shadow: 2px 5px 0 #bdb0d3; text-decoration: none;
+}
+.spotify-card:hover { background: linear-gradient(125deg, #503260, #30254b); }
+.spotify-card-icon { display: grid; place-items: center; flex: 0 0 38px; aspect-ratio: 1; border-radius: 50%; color: #17221e; background: #8ae5b1; font-size: .86rem; }
+.spotify-card-label { display: grid; gap: 3px; line-height: 1.24; }
+.spotify-card-label strong { font: 700 1.2rem var(--display); }
+.spotify-card-label > span { color: #bcf3cf; font-size: .77rem; font-weight: 700; }
+.spotify-card-arrow { margin-inline-start: auto; color: #c8f4d8; }
 
 /* Las dos salas */
 .gallery { --wall-light: #fff6dc; --wall-mid: #efd4b2; --wall-dark: #dd9771; }
@@ -228,8 +242,7 @@ body {
   .gallery .wall-caption { margin-top: 45px; }
   .gallery-feature .poster-grid { grid-template-columns: minmax(0,160px); }
   .playlist .playlist-panel { grid-row: auto; padding-block: 40px 25px; }
-  .player { width: 74%; }
-  .playlist .playlist-panel .record-caption { margin-top: 18px; }
+  .playlist-artwork { width: min(100%, 280px); }
   .puzzle .spread-panel + .spread-panel { padding-block: 38px; }
   .watchlist .film { padding-block: 13px; }
   .back-cover { padding-bottom: 28px; }

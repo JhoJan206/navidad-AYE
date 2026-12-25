@@ -315,7 +315,18 @@ function renderPlaylist() {
   const action = byId('playlist-link');
   if (playlist.url) {
     description.textContent = 'Para cantar un ratito, pintar con calma o convertir cualquier tarde en un concierto privado.';
-    action.append(buttonLink(`Abrir ${playlist.title} ↗`, playlist.url, { external: true }));
+    const card = element('a', 'spotify-card');
+    card.href = playlist.url;
+    card.target = '_blank';
+    card.rel = 'noopener noreferrer';
+    const play = element('span', 'spotify-card-icon', '▶');
+    play.setAttribute('aria-hidden', 'true');
+    const label = element('span', 'spotify-card-label');
+    label.append(element('strong', '', playlist.title), element('span', '', 'Escuchar en Spotify'));
+    const arrow = element('span', 'spotify-card-arrow', '↗');
+    arrow.setAttribute('aria-hidden', 'true');
+    card.append(play, label, arrow);
+    action.append(card);
   } else {
     description.textContent = 'Una selección para cantar un ratito, pintar con calma o convertir cualquier tarde en un concierto privado.';
     action.append(element('span', 'playlist-pending', 'La playlist llega pronto'));
@@ -327,7 +338,7 @@ function renderPlaylist() {
 
 function posterImage(poster) {
   const image = element('img');
-  image.src = `assets/posters/${poster.id}.png`;
+  image.src = `assets/posters/${poster.file}`;
   image.alt = `Póster de ${poster.name}`;
   image.loading = 'lazy';
   return image;
