@@ -115,13 +115,19 @@ body {
 .library .library-shelves { background: radial-gradient(ellipse at 80% 0,#496f59,#142f29); }
 .library .bookcase { border-color: #533122; background: linear-gradient(90deg,#814327,#c38453,#925332); box-shadow: 6px 10px #442413, 9px 26px 30px #071e1c9c; }
 .library .shelf { background: radial-gradient(ellipse at 45% 90%,#844934,#301c17); }
+.library .shelf { min-height: 126px; gap: clamp(4px, 1vw, 13px); }
+.library .shelf-spines { height: clamp(70px, 9vw, 113px); }
 .library .shelf::after { background: linear-gradient(#d89f62,#a96339 35%,#693920 50%,#94552d 80%,#432314); }
 .library .folio { color: #e5cd92; }
-.library .book-button { margin-bottom: 4px; transform-origin: bottom center; }
+.library .book-button { flex-basis: clamp(58px, 21%, 86px); margin-bottom: 4px; transform-origin: bottom center; }
 .library .shelf:nth-child(3n+1) .book-button { transform: rotate(-4deg); }
 .library .shelf:nth-child(3n+2) .book-button { transform: rotate(3deg); }
 .library .shelf:nth-child(3n) .book-button { transform: rotate(-1deg); }
+.library .shelf .book-button:nth-child(4) { transform: rotate(3deg); }
+.library .shelf:nth-child(even) .book-button:nth-child(4) { transform: rotate(-4deg); }
 .library .book-cover { display: block; padding: 0; position: relative; }
+.library .book-cover:not(.coloring) { background: #e5c6a2; }
+.library .book-cover img { object-fit: contain; }
 .library .book-cover.coloring { display: grid; }
 .library .blank-cover { background: #c7b5db; }
 .library .shelf:nth-child(odd) .blank-cover { background: #efc2bf; }
@@ -159,6 +165,10 @@ body {
 .watchlist .watchlist-films { background: #fff4de; padding-inline: 7%; }
 .watchlist .recommendations { grid-template-columns: 1fr; gap: 0; }
 .watchlist .film { border: 0; border-radius: 0; border-block-start: 1px dashed #ac705e; padding: 10px 6px; background: transparent; }
+.watchlist .film { display: grid; grid-template-columns: clamp(45px, 5.4vw, 68px) minmax(0, 1fr); align-items: start; gap: clamp(8px, 1.4vw, 16px); }
+.film-cover { display: block; width: 100%; height: auto; aspect-ratio: 2/3; object-fit: contain; border-radius: 2px; background: #ead4b9; }
+.watchlist .film-copy { min-width: 0; }
+.watchlist .rating { flex-wrap: wrap; }
 .watchlist .film h3 { color: #5f1829; }
 .watchlist .film p { font-size: .8rem; }
 .watchlist .film .film-meta { font-size: .62rem; }
@@ -227,7 +237,6 @@ body {
   .activity .color-panel { padding-block: 40px; }
 }
 @media (max-width: 360px) {
-  .cover-date span { display: none; }
   .cover-signature { float: none; }
   .cover-lines small { letter-spacing: .04em; }
   .cover-lines a { font-size: 1rem; }

@@ -467,11 +467,16 @@ function bookSpines(count, start) {
 }
 
 const libraryShelves = byId('book-grid');
-const spinesBeforeCover = [2, 11, 5];
-for (let row = 0; row < books.length; row++) {
+const shelfLayouts = [[1, 3, 6], [5, 2, 3], [3, 4, 3], [7, 1, 2]];
+for (let index = 0; index < books.length; index += 2) {
+  const row = index / 2;
   const shelf = element('div', 'shelf');
-  const before = spinesBeforeCover[row % spinesBeforeCover.length];
-  shelf.append(bookSpines(before, row * 2), featuredBook(books[row]), bookSpines(14 - before, row + 5));
+  const [left, middle, right] = shelfLayouts[row % shelfLayouts.length];
+  shelf.append(bookSpines(left, row * 2), featuredBook(books[index]));
+  if (books[index + 1]) {
+    shelf.append(bookSpines(middle, row + 2), featuredBook(books[index + 1]));
+  }
+  shelf.append(bookSpines(right, row + 5));
   libraryShelves.append(shelf);
 }
 const watchlistTabs = byId('genre-tabs');
@@ -489,8 +494,15 @@ try {
   // Las estrellas también funcionan durante la visita si el navegador bloquea el almacenamiento.
 }
 
-function renderFilm([title, type, year, description]) {
+function renderFilm([title, type, year, description, poster]) {
   const card = element('article', 'film');
+  const cover = element('img', 'film-cover');
+  cover.src = `assets/cartelera/${poster}.jpg`;
+  cover.alt = '';
+  cover.loading = 'lazy';
+  cover.width = 64;
+  cover.height = 96;
+  const copy = element('div', 'film-copy');
   const rating = element('div', 'rating');
   rating.setAttribute('role', 'group');
   rating.setAttribute('aria-label', `Tu puntuación para ${title}`);
@@ -521,7 +533,8 @@ function renderFilm([title, type, year, description]) {
 
   updateRating();
   rating.append(...stars, status);
-  card.append(element('p', 'film-meta', `${type} · ${year}`), element('h3', '', title), element('p', '', description), rating);
+  copy.append(element('p', 'film-meta', `${type} · ${year}`), element('h3', '', title), element('p', '', description), rating);
+  card.append(cover, copy);
   return card;
 }
 
