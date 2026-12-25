@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7edf8">
+  <meta name="description" content="Una revista de Navidad hecha para Aye por su Santa secreto.">
+  <title>Para Aye · Edición especial de Navidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="especial.css">
+  <script src="contenido.js" defer></script>
+  <script src="revista.js" defer></script>
+</head>
+<body>
+  <main class="layout">
+    <div class="book-stage" id="book-stage">
+    <div class="magazine" id="magazine" data-view="front" aria-label="Revista para Aye">
+      <article class="page cover" id="portada" aria-labelledby="cover-heading">
+        <img class="cover-photo" src="assets/portada.jpg" alt="Auriculares lilas sobre un vinilo, con un lazo rosa y estrellas plateadas" fetchpriority="high" width="1122" height="1402">
+        <div class="cover-left">
+          <div>
+            <div class="cover-date">Legión Swiftie <span>25 de diciembre</span></div>
+            <h1 id="cover-heading" tabindex="-1"><span>Feliz Navidad,</span><em>Aye</em></h1>
+          </div>
+          <a class="sticker" href="#bonus">Incluye una<br>lámina para<br><em>colorear</em></a>
+          <div class="cover-title">
+            <div class="cover-lines"><a href="#posters-1"><small>Coleccionables</small>Seis pósters<br>para tu pared</a><a href="#misterio"><small>Pasatiempos</small>El código de<br>medianoche</a></div>
+            <a class="cover-button" href="#carta">Abrir la revista →</a>
+            <div class="cover-signature">De tu Santa secreto</div>
+          </div>
+        </div>
+      </article>
+      <article class="page spread letter" id="carta" aria-labelledby="letter-heading" hidden>
+        <div class="spread-panel letter-content">
+          <p class="kicker">Correo de Navidad</p>
+          <h2 id="letter-heading" tabindex="-1">Querida <em>Aye,</em></h2>
+          <p>Cuando me tocó hacerte un regalo, pensé en todas esas cosas que hacen que una tarde se sienta tuya. Una canción que cantas entera, un libro que te roba la hora de dormir y algo bonito que puedes pintar con calma.</p>
+          <p>Así nació esta revista. Pasa las páginas a tu ritmo, guarda lo que te guste y deja alguna sorpresa para otro día. Ojalá encuentres algo aquí que te acompañe mucho después de Navidad.</p>
+          <p class="handwritten">Con cariño, tu Santa secreto ♡</p>
+        </div>
+        <div class="spread-panel note-panel"><div class="photo brunch"></div><aside class="letter-note" aria-label="Una receta para disfrutar la revista">
+          <span aria-hidden="true" class="note-star">✷</span>
+          <p>Una tarde<br> a lo Aye</p>
+          <div class="plans">
+            <a href="#playlist">Una canción para cantar ↗</a>
+            <a href="#biblioteca">«Solo un capítulo más» ↗</a>
+            <a href="#maraton">Una peli y un rollito de canela ↗</a>
+          </div>
+        </aside></div>
+      </article>
+      <article class="page spread playlist" id="playlist" aria-labelledby="playlist-heading" hidden>
+        <div class="spread-panel playlist-panel"><div class="photo player"></div>
+          <p class="record-caption">La selección de <em>Aye</em></p>
+        </div>
+        <div class="spread-panel playlist-content">
+          <p class="kicker">La banda sonora</p>
+          <h2 id="playlist-heading" tabindex="-1">Dale al <em>play.</em></h2>
+          <p id="playlist-description"></p>
+          <div class="playlist-link" id="playlist-link"></div>
+          <ol id="playlist-tracks" class="track-list" hidden></ol>
+          <div class="liner"><h3>Los artistas de esta edición</h3><div class="artists"></div></div>
+        </div>
+      </article>
+      <article class="page spread gallery" id="posters-1" aria-labelledby="posters-one-heading" hidden>
+        <div class="spread-panel gallery-feature">
+          <div class="section-heading"><p class="kicker">Galería pop · Lado A</p><h2 id="posters-one-heading" tabindex="-1">En tu <em>pared.</em></h2><p>Elige un póster para verlo en grande y guardarlo como imagen.</p></div>
+          <div class="poster-grid" id="poster-feature-1"></div>
+        </div>
+        <div class="spread-panel poster-wall"><div class="poster-grid" id="poster-grid-1"></div><p class="wall-caption">Para cantar frente al espejo.</p></div>
+      </article>
+      <article class="page spread gallery lilac-wall" id="posters-2" aria-labelledby="posters-two-heading" hidden>
+        <div class="spread-panel gallery-feature">
+          <div class="section-heading"><p class="kicker">Sesión nocturna · Lado B</p><h2 id="posters-two-heading" tabindex="-1">Después de <em>medianoche.</em></h2><p>Elige un póster para verlo en grande y guardarlo como imagen.</p></div>
+          <div class="poster-grid" id="poster-feature-2"></div>
+        </div>
+        <div class="spread-panel poster-wall"><div class="poster-grid" id="poster-grid-2"></div><p class="wall-caption">Para escuchar con las luces bajas.</p></div>
+      </article>
+      <article class="page spread library" id="biblioteca" aria-labelledby="library-heading" hidden>
+        <div class="spread-panel library-intro">
+          <div class="section-heading"><p class="kicker">El rincón de lectura</p><h2 id="library-heading" tabindex="-1">Tu <em>biblioteca.</em></h2><p>Toca un libro de frente para abrir su ficha y encontrar el PDF o el enlace de lectura.</p></div>
+          <div class="photo reading"></div>
+        </div>
+        <div class="spread-panel library-shelves"><div class="bookcase" id="book-grid" aria-label="Estantería de la biblioteca"></div></div>
+      </article>
+      <article class="page spread mystery" id="misterio" aria-labelledby="case-heading" hidden>
+        <div class="spread-panel">
+          <div class="photo clues"></div>
+          <p class="kicker">Club de detectives · El expediente de Aye</p>
+          <h2 id="case-heading" tabindex="-1">El código de <em>medianoche.</em></h2>
+          <p>El reloj se detuvo a las 23:59. Bajo la tapa del piano, alguien dejó una caja cerrada con un código de tres cifras y un sobre con tu nombre.</p>
+          <blockquote>«Si encontraste esto, todavía queda un minuto. Las tres notas te dirán cómo abrir la caja».</blockquote>
+        </div>
+        <div class="spread-panel evidence">
+          <div class="case-file">
+            <h3>Las tres notas</h3>
+            <ol class="case-notes">
+              <li>En el atril, «la primera cifra es el doble de la última».</li>
+              <li>En el sobre, «la cifra del medio es una más que la última».</li>
+              <li>Dentro del reloj, «las tres cifras suman trece».</li>
+            </ol>
+            <details class="case-hint"><summary>Ver una pista</summary>Empieza por la última cifra. Prueba con 2, 3 o 4 y calcula las otras dos.</details>
+            <form class="case-code" id="case-code">
+              <label for="digits">Código de tres cifras</label>
+              <input id="digits" type="text" inputmode="numeric" maxlength="3" pattern="[0-9]{3}" required autocomplete="off">
+              <button class="button button-primary">Abrir la caja</button>
+            </form>
+            <p id="clue" role="status"></p>
+          </div>
+        </div>
+      </article>
+      <article class="page spread watchlist" id="maraton" aria-labelledby="watchlist-heading" hidden>
+        <div class="spread-panel watchlist-intro">
+          <div class="photo cinema"></div>
+          <div class="section-heading"><p class="kicker">Cine Aye · Función de Navidad</p><h2 id="watchlist-heading" tabindex="-1">Palomitas, cobijita <em>y maratón.</em></h2><p>Elige un género y puntúa con estrellas lo que ya viste.</p></div>
+          <div class="genre-tabs" id="genre-tabs" role="tablist" aria-label="Géneros"></div>
+          <button class="ticket" id="choose-film">Elegir una al azar <span>✦</span></button>
+          <p class="pick" role="status"></p>
+        </div>
+        <div class="spread-panel watchlist-films"><div id="recommendations" role="tabpanel" class="recommendations"></div></div>
+      </article>
+      <article class="page spread puzzle" id="armar" aria-labelledby="puzzle-heading" hidden>
+        <div class="spread-panel">
+          <div class="photo pieces"></div><p class="kicker">Pasatiempos · Para armar</p>
+          <h2 id="puzzle-heading" tabindex="-1">Pieza por <em>pieza.</em></h2>
+          <p>Reconstruye la foto de portada. Toca dos piezas para intercambiarlas.</p>
+          <p id="puzzle-status" role="status"></p>
+          <div class="button-row"><button id="mix" class="button button-primary">Mezclar</button><button id="peek" class="button button-outline" aria-pressed="false">Ver foto</button></div>
+        </div>
+        <div class="spread-panel"><div class="tiles" id="tiles" aria-label="Rompecabezas de nueve piezas"></div></div>
+      </article>
+      <article class="page spread activity" id="bonus" aria-labelledby="activity-heading" hidden>
+        <div class="spread-panel activity-content"><div class="photo paints"></div><p class="kicker">El taller de Aye</p><h2 id="activity-heading" tabindex="-1">Navidad <em>en colores.</em></h2><p>Elige un color y toca una zona del dibujo para pintarla. También puedes imprimir la lámina.</p>
+          <div class="color-palette" id="color-palette" aria-live="polite"></div>
+          <div class="button-row" id="paint-tools" hidden><button class="button button-outline" id="undo" disabled>Deshacer</button><button class="button button-primary" id="save-art">Guardar dibujo</button></div>
+          <div class="button-row"><button class="button button-outline" id="shuffle-colors" type="button">Mezclar colores <span aria-hidden="true">✧</span></button><a class="button button-primary" href="assets/navidad-en-colores.pdf" download>Descargar PDF <span aria-hidden="true">↓</span></a></div>
+        </div>
+        <div class="spread-panel color-panel"><figure class="color-preview"><canvas id="painting" aria-label="Lámina para pintar" hidden></canvas><img src="assets/navidad-en-colores.png" alt="Lámina para colorear con un vinilo, auriculares, libros y un rollito de canela" width="1102" height="1427" loading="lazy"></figure></div>
+      </article>
+      <article class="page back-cover" id="despedida" aria-labelledby="goodbye-heading" hidden>
+        <div class="photo window"></div><p class="kicker">Una postal para ti</p><h2 id="goodbye-heading" tabindex="-1">Feliz Navidad, <em>Aye.</em></h2>
+        <p>Que el próximo año te traiga libros que quieras releer, canciones que cantes a todo pulmón y tardes enteras para pintar, tocar el piano o hacer nada con un rollito de canela al lado.</p>
+        <p>Gracias por abrir este regalo. Que tengas una Navidad muy bonita.</p>
+        <p class="handwritten">Con cariño, tu Santa secreto ♡</p>
+        <a class="button button-outline" href="#portada"><span aria-hidden="true">↶</span> Volver a la portada</a>
+      </article>
+      <button class="edge prev" id="previous-page" aria-label="Página anterior" hidden></button>
+      <button class="edge next" id="next-page" aria-label="Página siguiente"></button>
+      <button id="open-index" class="index-button" aria-haspopup="dialog">Índice</button>
+    </div>
+    </div>
+  </main>
+
+  <dialog class="dialog index-dialog" id="index-dialog" aria-labelledby="index-heading">
+    <div class="dialog-top"><h2 id="index-heading">Índice</h2><form method="dialog"><button class="close-button" aria-label="Cerrar índice">×</button></form></div>
+    <nav id="index-links" aria-label="Índice de la revista"></nav>
+  </dialog>
+  <dialog class="dialog detail-dialog" id="detail-dialog" aria-labelledby="detail-heading">
+    <div class="dialog-top"><h2 id="detail-heading"></h2><form method="dialog"><button class="close-button" aria-label="Cerrar vista ampliada">×</button></form></div>
+    <div class="detail-body" id="detail-body"></div>
+  </dialog>
+</body>
+</html>
